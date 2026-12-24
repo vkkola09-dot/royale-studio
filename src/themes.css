@@ -1,0 +1,182 @@
+.treasure.edition {
+  background-image: url(./assets/editions.webp);
+  background-size: 400% 400%;
+}
+.studio,
+.palace,
+.realm.branch,
+.court,
+.realm .realm-sky {
+  background:
+    linear-gradient(110deg, transparent 10%, #07122a66 58%, #020719b8),
+    url(./assets/lounge.webp) center/cover;
+}
+.studio,
+.palace,
+.realm.branch,
+.court,
+.realm .realm-sky {
+  background-color: color-mix(in srgb, var(--jewel) 30%, transparent);
+  background-blend-mode: normal, multiply;
+}
+.studio-host {
+  position: absolute;
+  bottom: 0;
+  left: -4%;
+  height: min(95dvh, 58vw);
+  aspect-ratio: 1;
+  background: url(./assets/hosts.webp) no-repeat;
+  background-size: 300% 100%;
+  pointer-events: none;
+  filter: drop-shadow(0 0 18px #ffeeb840);
+}
+.palace,
+.realm.branch {
+  position: relative;
+  overflow-x: clip;
+}
+.entry,
+.branch-page {
+  position: relative;
+}
+.studio .studio-host {
+  height: 84%;
+  left: -6%;
+  bottom: 8%;
+}
+.studio > header,
+.studio-dock {
+  position: absolute;
+  inset: 0 0 auto;
+  display: flex;
+  align-items: center;
+  padding: 0.6em 2em;
+  gap: 1.3em;
+  background: linear-gradient(var(--ink), #0006);
+  border-bottom: 1px solid #ffd58899;
+  color: #ffedbf;
+}
+.studio > header > * {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font: bold 1.45em Georgia;
+}
+.studio > header b {
+  margin: auto;
+  font-size: 2.2em;
+}
+.studio > header svg {
+  width: 1.6em;
+  height: 1.6em;
+}
+.studio > header .face-frame {
+  width: 2.9em;
+  height: 2.9em;
+}
+.studio button {
+  cursor: pointer;
+  transition: transform 0.22s;
+}
+.studio button:hover {
+  transform: translateY(-0.2em);
+  filter: brightness(1.16);
+}
+.studio-dock {
+  inset: auto 0 0;
+  background: linear-gradient(var(--jewel), var(--ink));
+  border-top: 2px solid #ffc773;
+  padding: 0.5em 3em 0.85em;
+  gap: 0;
+}
+.studio-dock button {
+  display: grid;
+  flex: 1;
+  justify-items: center;
+  font: bold 1.45em Georgia;
+  border-right: 1px solid #ffde8733;
+}
+.studio-dock button:last-child {
+  border: 0;
+}
+.studio-dock .treasure {
+  width: 3.55em;
+  margin-top: -1.35em;
+}
+.cabinet > div {
+  max-height: 66dvh;
+  overflow: auto;
+}
+.crest {
+  position: absolute;
+  inset: 11%;
+  border: 3px double #ffdf82;
+  border-radius: 50%;
+  background: repeating-conic-gradient(#82491b, #fff2ae 12deg, #b36a23 20deg);
+  box-shadow: 0 0 10px var(--aqua);
+  --aqua: #76adff;
+}
+.crest6 {
+  --aqua: #39ebd5;
+}
+.crest7 {
+  --aqua: #ff86a0;
+}
+.crest:before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border-radius: 50%;
+  border: 3px dotted var(--aqua);
+}
+.crest .edition {
+  position: absolute;
+  width: 60%;
+  left: 20%;
+  top: -29%;
+  z-index: 2;
+}
+.face-frame .crest ~ .avatar-face {
+  left: 22%;
+  top: 24%;
+  z-index: 1;
+}
+.court > header,
+.realm .realm-bar {
+  background: linear-gradient(var(--ink), color-mix(in srgb, var(--jewel) 55%, var(--ink)));
+}
+@media (max-aspect-ratio: 1/1) {
+  .palace .studio-host,
+  .branch .studio-host {
+    opacity: 0.28;
+    left: 0;
+    bottom: auto;
+    top: 0;
+    height: 100vw;
+  }
+  .palace .entry {
+    width: 100%;
+    margin: 0;
+    background: #0005;
+  }
+  .branch-page {
+    background: #0006;
+  }
+}
+
+.studio .studio-host {
+  height: 81%;
+  bottom: 9%;
+  left: -5%;
+}
+@media (min-aspect-ratio: 1/1) {
+  .palace .entry {
+    background: radial-gradient(ellipse closest-side, #040e20ad, transparent 150%);
+  }
+}
+.studio .g-panel .g-grow {
+  min-width: 0;
+}
+.g-panel .edition:not(.magic-flight *):not(.room-gift *) {
+  max-width: 8em;
+}

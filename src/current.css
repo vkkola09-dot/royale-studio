@@ -1,0 +1,26 @@
+.float-title .action,
+.game-library .sun {
+  border-radius: 2em;
+  background: linear-gradient(#ffefa8, #f2ad4c);
+  box-shadow:
+    0 0.2em #894812,
+    inset 0 0.08em white;
+  color: #321704;
+  font:
+    750 1.26em "Inter Variable",
+    sans-serif;
+  padding: 0.55em 1.4em;
+}
+@keyframes appear {
+  from {
+    opacity: 0;
+    translate: 0 1.2em;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shelves,
+  .reef button {
+    animation: none;
+    transition: none;
+  }
+}

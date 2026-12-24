@@ -1,0 +1,237 @@
+.ice {
+  display: grid;
+  gap: 0.75em;
+  color: #eefaff;
+}
+.ice h3,
+.ice strong {
+  color: var(--gold);
+  font-weight: 800;
+}
+.ice button:not(.g-tab),
+.ice a,
+.ice select {
+  background: linear-gradient(#266392, #102d57);
+  border: 1px solid #74c7ed88;
+  border-radius: 0.7em;
+  color: white;
+  padding: 0.52em 0.8em;
+  font-weight: 700;
+  text-align: center;
+  cursor: pointer;
+}
+.ice button:hover:enabled,
+.ice a:hover {
+  border-color: var(--gold);
+  filter: brightness(1.15);
+}
+.ice button:disabled {
+  opacity: 0.65;
+  cursor: default;
+}
+.ice option {
+  background: #112950;
+}
+.ice summary {
+  color: #8de6ff;
+  cursor: pointer;
+}
+.ice-row,
+.ice-item {
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.65em;
+  border-radius: 0.8em;
+  background: #04173899;
+  border: 1px solid #91d7ff38;
+  flex-wrap: wrap;
+}
+.ice-row > :first-child {
+  margin-right: auto;
+}
+.ice-row strong {
+  margin-left: auto;
+}
+.ice progress {
+  display: block;
+  width: 100%;
+  height: 0.65em;
+  accent-color: #36e8cf;
+}
+.ice-grid {
+  display: grid;
+  gap: 0.5em;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+.ice-grid.seven {
+  grid-template-columns: repeat(7, 1fr);
+  font-size: 0.84em;
+}
+.ice-grid.five {
+  grid-template-columns: repeat(5, 1fr);
+}
+.ice-item {
+  flex-direction: column;
+  justify-content: center;
+  text-align: center;
+}
+.ice-item i {
+  font-style: normal;
+  font-size: 2em;
+}
+.frost-room {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin: 2em auto;
+  width: 78%;
+  height: 13em;
+  border-radius: 50%;
+  background: radial-gradient(#157c80, #034153);
+  box-shadow:
+    0 0 0 0.22em #f6ce81,
+    0 0 0 0.7em #0b142e,
+    0 0 2em #44d8ea88,
+    inset 0 0 2em #001432;
+  text-align: center;
+}
+.seat {
+  position: absolute;
+  background: #0b2346;
+  border: 1px solid var(--gold);
+  border-radius: 2em;
+  display: flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.25em 0.8em 0.25em 0.25em;
+  max-width: 40%;
+  overflow: hidden;
+}
+.seat .face-frame {
+  width: 2.6em;
+  height: 2.6em;
+  flex: none;
+}
+.seat:nth-child(1) {
+  left: -10%;
+}
+.seat:nth-child(2) {
+  top: -1.6em;
+}
+.seat:nth-child(3) {
+  right: -10%;
+}
+.seat:nth-child(4) {
+  bottom: -1.6em;
+}
+.face-frame:is(
+  [data-frame="glacier"],
+  [data-frame="evergreen"],
+  [data-frame="hearth"],
+  [data-frame="starlit"],
+  [data-frame="yule"],
+  [data-frame="blizzard"]
+) {
+  background: conic-gradient(white, var(--rim, #75dfff), #123455, var(--rim, #75dfff), white);
+  box-shadow: 0 0 0.6em var(--rim, #75dfff);
+}
+[data-frame="evergreen"] {
+  --rim: #12ff99;
+}
+[data-frame="hearth"] {
+  --rim: #ff6e33;
+}
+[data-frame="starlit"] {
+  --rim: #bd80ff;
+}
+[data-frame="yule"] {
+  --rim: #f43569;
+}
+[data-frame="blizzard"] {
+  --rim: #495bff;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .ice-item i,
+  .ice [role="status"] {
+    animation: g-pop 0.4s both;
+  }
+  .ice-item:hover i {
+    transform: rotate(-10deg) scale(1.14);
+  }
+}
+@media (max-width: 600px) {
+  .ice-grid.seven,
+  .ice-grid.five {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+.custom-hall {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  background-size: cover;
+  padding: 1.4em 2.7em;
+  color: white;
+}
+.custom-hall header,
+.custom-hall footer,
+.custom-hall section {
+  display: flex;
+  gap: 1em;
+  justify-content: center;
+}
+.custom-hall header {
+  justify-content: space-between;
+  padding-left: 13em;
+}
+.custom-hall button,
+.catalog-toggle {
+  font-weight: 800;
+  color: #fff1bc;
+  background: linear-gradient(#234d88, #0b153b);
+  border: 0.11em solid #ffcf76;
+  border-radius: 0.85em;
+  box-shadow: 0 0.25em 0.7em #020b27ac;
+  padding: 0.55em 0.8em;
+  font-size: 1.32em;
+  cursor: pointer;
+}
+.catalog-toggle {
+  position: absolute;
+  left: 27%;
+  top: 3%;
+  z-index: 1;
+}
+.custom-hall + .catalog-toggle {
+  left: 3%;
+  top: 3%;
+}
+.custom-hall section {
+  justify-content: flex-start;
+  overflow-x: auto;
+  padding: 1em 0;
+}
+.custom-hall section button {
+  flex: 0 0 15.65%;
+  padding: 0.35em 0.35em 0.8em;
+  font-size: 1.45em;
+}
+.custom-hall section span {
+  display: block;
+  aspect-ratio: 1;
+  border-radius: 0.65em;
+  margin-bottom: 0.7em;
+}
+.custom-hall button:hover,
+.catalog-toggle:hover {
+  filter: brightness(1.25);
+}
+.g-overlay {
+  z-index: 5;
+}
+.g-toast {
+  z-index: 6;
+}

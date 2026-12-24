@@ -1,0 +1,129 @@
+.market-body article,
+.order,
+.wardrobe-list {
+  background:
+    radial-gradient(ellipse at top, #134f48, #001916f7 75%) padding-box,
+    var(--brass) border-box;
+  border: 3px solid transparent;
+  box-shadow:
+    inset 0 0 0 2px #593203,
+    0 0.7em 1.2em #0008;
+  border-radius: 1.4em;
+}
+.market-body article,
+.order,
+.mirror {
+  flex-direction: column;
+}
+.court.market {
+  background-color: #002722;
+}
+.market-body {
+  width: min(90%, 67em);
+  margin: 0.6em auto 1em;
+}
+.market-body nav,
+.goods,
+.wardrobe,
+.market-body article,
+.mirror,
+.order {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1em;
+}
+.market-body nav {
+  gap: 0.5em;
+  flex-wrap: wrap;
+}
+.market-body nav button[aria-pressed="true"] {
+  background: var(--coin);
+  color: #321b06;
+  text-shadow: none;
+}
+.order .treasure {
+  width: 10em;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .mirror .portrait,
+  .loot .treasure:first-child {
+    animation: jewel-lit 3.4s infinite ease-in-out;
+  }
+  .goods,
+  .wardrobe,
+  .order {
+    animation: rack-in 0.32s ease-out;
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .market-body nav button {
+    padding: 0.45em 0.7em;
+  }
+  .goods {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .wardrobe {
+    flex-direction: column;
+  }
+  .wardrobe-list,
+  .mirror {
+    width: 100%;
+  }
+  .wardrobe-list > div {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .loot {
+    font-size: 0.75em;
+  }
+  .market-body .goods article {
+    height: 100%;
+  }
+}
+.market-body article small {
+  font-weight: 500;
+}
+.goods article .loot .treasure:not(:first-child) {
+  filter: drop-shadow(0 0.3em 0.2em #000a);
+}
+@media (min-aspect-ratio: 6/5) and (max-height: 530px) {
+  .market-body {
+    font-size: 0.93em;
+  }
+  .market .sale {
+    margin: 0.4em auto;
+  }
+  .market .sale h2 {
+    font-size: 1.65em;
+  }
+  .market .goods article {
+    padding: 0.55em 0.25em;
+  }
+  .market .loot {
+    font-size: 0.69em;
+  }
+  .market .wardrobe {
+    margin-top: 0.6em;
+  }
+  .market .mirror {
+    gap: 0.45em;
+  }
+  .market .mirror .portrait {
+    width: 35vh;
+  }
+  .market .wardrobe-list > div {
+    max-height: 40vh;
+  }
+}
+@media (max-width: 550px) {
+  .market > header h1 {
+    font-size: 1.45em;
+  }
+  .market-body .wardrobe-list {
+    font-size: 0.9em;
+  }
+  .market-body .order {
+    padding: 1em;
+  }
+}

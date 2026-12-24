@@ -1,0 +1,274 @@
+.reef {
+  isolation: isolate;
+}
+.reef > header {
+  z-index: 7;
+  gap: 1.8em;
+  background: linear-gradient(180deg, #020c20fa, #03112682);
+  border: 0;
+}
+.reef > header > * {
+  font:
+    600 1.36em "Inter Variable",
+    sans-serif;
+}
+.reef > header .lib-open {
+  margin-right: auto;
+  padding: 0.4em 1.05em;
+  border-radius: 2em;
+  color: #fff0bd;
+  background: linear-gradient(120deg, var(--jewel), var(--ink));
+  border: 1px solid #ffd980af;
+}
+.reef .studio-dock {
+  z-index: 7;
+  padding: 0.8em 3em 1.1em;
+  background: linear-gradient(180deg, #09182dda, var(--ink));
+  box-shadow: 0 -1em 3em #0108196b;
+  border-top: 1px solid #ffdc8cb0;
+}
+.reef .studio-dock button {
+  font:
+    600 1.26em "Inter Variable",
+    sans-serif;
+  color: #fff4d7;
+}
+.reef .studio-dock .treasure {
+  width: 3.65em;
+}
+.current,
+.water {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.current {
+  color: #fff2cb;
+  background:
+    radial-gradient(
+      ellipse at 64% 48%,
+      color-mix(in srgb, var(--jewel) 65%, transparent),
+      transparent 65%
+    ),
+    linear-gradient(165deg, #05132c00 35%, #061528bd);
+}
+.reef .current .studio-host {
+  height: 76%;
+  bottom: 11%;
+  left: -6%;
+  mask-image: linear-gradient(black 72%, transparent 99%);
+  animation: appear 0.7s ease both;
+}
+.current .signature {
+  position: absolute;
+  left: 1%;
+  width: 29%;
+  bottom: 19%;
+  text-align: center;
+  text-shadow:
+    0 2px 8px #000,
+    0 3px 20px #000;
+}
+.signature small,
+.float-title small {
+  font:
+    700 0.99em "Inter Variable",
+    sans-serif;
+  color: #ffdd91;
+  letter-spacing: 0.24em;
+}
+.signature h1 {
+  font: normal 2.8em Georgia;
+  letter-spacing: -0.035em;
+}
+.drift {
+  pointer-events: auto;
+  position: absolute;
+  inset: 12% 1% 24% 28%;
+  touch-action: none;
+  user-select: none;
+  outline-offset: -5px;
+}
+.lane {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  margin: -14em -10.5em;
+  width: 21em;
+  height: 28em;
+  transform: translate(var(--x), var(--rise)) rotate(var(--turn)) scale(var(--depth));
+  transition:
+    transform 0.68s cubic-bezier(0.23, 0.88, 0.24, 1.12),
+    opacity 0.4s;
+}
+.reef .float-title {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  height: 100%;
+  border-radius: 6em 6em 3em 3em / 5em 5em 2.5em 2.5em;
+  border: 1px solid #ffe8acaa;
+  background:
+    radial-gradient(circle at 50% 39%, var(--glow, var(--jewel)), transparent 57%),
+    linear-gradient(158deg, #22334ac9, var(--ink) 75%);
+  box-shadow:
+    0 1em 2em #01061999,
+    inset 0 0 1.8em #ebfdff26,
+    inset 0 0 0 0.35em #08112c,
+    inset 0 0 0 0.42em #ffde9080;
+  animation: swim 6.5s var(--lag) ease-in-out infinite;
+  padding: 1.7em 0.85em 1.6em;
+  color: #fff6da;
+  overflow: hidden;
+}
+.float-title[data-id="teen-patti"] {
+  --glow: #a33451;
+}
+.float-title[data-id="poker"] {
+  --glow: #127789;
+}
+.reef .float-title[data-focus="true"] {
+  border-color: #ffefab;
+  box-shadow:
+    0 0.45em 0 #9c612c,
+    0 0.55em 0 #ffc774,
+    0 1.2em 3em #000a,
+    0 0 2.8em #ffdc8540,
+    inset 0 0 0 0.35em #111d35,
+    inset 0 0 0 0.47em #ffdf94;
+}
+.float-title:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(118deg, transparent 38%, #ffffef26 46%, transparent 54%);
+  transform: translateX(-110%);
+  pointer-events: none;
+  animation: glint 9s var(--lag) infinite;
+}
+.float-title .edition {
+  width: 12.3em;
+  margin: -0.35em;
+  transition: transform 0.45s;
+}
+.float-title:hover .edition,
+.float-title:focus-visible .edition {
+  transform: scale(1.11) rotate(-5deg);
+}
+.float-title b {
+  font: bold 2.36em/1 Georgia;
+  letter-spacing: -0.04em;
+  max-width: 98%;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+}
+.float-title .tagline {
+  font:
+    500 1.13em/1.27 "Inter Variable",
+    sans-serif;
+  color: #f1f6ff;
+  max-width: 94%;
+  height: 2.55em;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
+  align-content: center;
+  overflow-wrap: anywhere;
+}
+.float-title .action span {
+  margin-left: 0.4em;
+}
+.float-title[data-focus="false"] .action {
+  background: #08152c77;
+  color: #ffe4a0;
+  border: 1px solid #f9d17b70;
+  box-shadow: none;
+}
+.scrub,
+.current .still,
+.current .empty {
+  pointer-events: auto;
+  position: absolute;
+  left: 63.5%;
+  top: 78.5%;
+  translate: -50% -50%;
+  display: flex;
+  align-items: center;
+  gap: 1.5em;
+}
+.scrub button,
+.current .still {
+  width: 1.65em;
+  height: 1.65em;
+  justify-content: center;
+  display: flex;
+  align-items: center;
+  font: normal 2em Georgia;
+  background: #041029bf;
+  border: 1px solid #ffda80a1;
+  border-radius: 50%;
+  padding-bottom: 0.18em;
+}
+.scrub span {
+  font: 600 1.15em monospace;
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+}
+.scrub i {
+  width: 3em;
+  height: 1px;
+  background: #ffe1a9;
+}
+.current .still {
+  left: 95%;
+  font: 600 1.25em Arial;
+  width: 2.45em;
+  height: 2.45em;
+  padding: 0;
+}
+.current .empty {
+  left: 50%;
+  top: 50%;
+  font-size: 1.6em;
+}
+@keyframes swim {
+  0%,
+  100% {
+    transform: translateY(-0.45em) rotate(-0.8deg);
+  }
+  50% {
+    transform: translateY(0.45em) rotate(0.8deg);
+  }
+}
+@keyframes glint {
+  0%,
+  73% {
+    transform: translateX(-110%);
+  }
+  92%,
+  100% {
+    transform: translateX(110%);
+  }
+}
+.current[data-still="true"] *,
+.current[data-still="true"] *:before {
+  animation: none !important;
+  transition: none !important;
+}
+
+.reef .float-title:hover,
+.reef .float-title:focus-visible {
+  animation-play-state: paused;
+}
+.reef .float-title:focus-visible {
+  outline: 3px solid white;
+  outline-offset: 5px;
+}

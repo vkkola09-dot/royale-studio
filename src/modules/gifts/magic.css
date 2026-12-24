@@ -1,0 +1,91 @@
+.magic-flight {
+  position: absolute;
+  inset: -45% -25%;
+  pointer-events: none;
+  z-index: 4;
+}
+.magic-flight canvas,
+.magic-flight .treasure {
+  position: absolute;
+  left: 0;
+  top: 0;
+}
+.magic-flight canvas {
+  width: 100%;
+  height: 100%;
+}
+.magic-flight .treasure {
+  transform: scale(0);
+}
+.duel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: relative;
+  height: min(42vh, 19em);
+  width: 88%;
+  margin: auto;
+  background: radial-gradient(ellipse, #001b1dce, transparent);
+}
+.duel [data-player] {
+  display: grid;
+  gap: 1em;
+  justify-items: center;
+  position: relative;
+  text-shadow: 0 2px 5px black;
+}
+.duel .face-frame {
+  width: min(7em, 10vw);
+  height: auto;
+  padding: 4%;
+}
+.gifts .actions button.throw {
+  background:
+    linear-gradient(#b14323, #5d1309) padding-box,
+    var(--brass) border-box;
+}
+.gifts .actions {
+  gap: 0.5em;
+}
+.gifts .actions button {
+  padding: 0.55em 0.85em;
+}
+.gifts .gallery,
+.g-panel .frost-room {
+  overflow: visible;
+}
+.g-panel .frost-room .seat {
+  overflow: visible;
+}
+.g-panel .frost-room > div:not(.seat, .magic-flight) {
+  max-width: 52%;
+}
+.g-panel .g-body:has(.frost-room) {
+  overflow: clip;
+}
+@media (max-aspect-ratio: 6/5) {
+  .duel .face-frame {
+    width: 18vw;
+  }
+  .duel {
+    height: 31vh;
+  }
+}
+
+.gifts.court {
+  overflow-x: clip;
+}
+.gifts .duel .magic-flight {
+  inset: -35% -16%;
+}
+.gifts .duel {
+  isolation: isolate;
+}
+.gifts .display-case h2 {
+  position: relative;
+}
+@media (max-height: 500px) and (orientation: landscape) {
+  .gifts .duel .face-frame {
+    width: 16vh;
+  }
+}

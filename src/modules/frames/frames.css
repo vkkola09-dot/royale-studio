@@ -1,0 +1,112 @@
+.wardrobe {
+  margin-top: 1.5em;
+  gap: 2em;
+}
+.mirror {
+  width: 41%;
+  background: radial-gradient(ellipse, #00332feb, #001e1e77 55%, transparent 73%);
+}
+.mirror .portrait {
+  width: min(17em, 34vw);
+  height: auto;
+  filter: drop-shadow(0 0 1em #ffcc5f44);
+}
+.wardrobe-list {
+  width: 57%;
+  padding: 1em;
+}
+.wardrobe-list label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font: bold 1.3em Georgia;
+  color: #ffdd94;
+  margin-bottom: 0.6em;
+}
+.wardrobe-list select {
+  padding: 0.25em 0.8em;
+  border: 1px solid #ffe097;
+  border-radius: 0.5em;
+  background: #002720;
+  cursor: pointer;
+}
+.wardrobe-list > div {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5em;
+  max-height: min(22em, 51vh);
+  overflow: auto;
+  scrollbar-color: #daa44e #00201c;
+}
+.wardrobe-list > div button {
+  font-size: 0.8em;
+  padding: 0.45em 0.12em;
+  flex-direction: column;
+  border-radius: 0.7em;
+  border: 1px solid #ffd36e38;
+  box-shadow: none;
+  background: #011a1c80;
+  min-width: 0;
+}
+.wardrobe-list button[aria-pressed="true"] {
+  border-color: #ffe18c;
+  background: radial-gradient(#835322, #392013);
+}
+.wardrobe-list .face-frame {
+  width: 80%;
+  height: auto;
+}
+.face-frame[data-house] {
+  padding: 0;
+  background: none;
+  box-shadow: none;
+  isolation: isolate;
+}
+.face-frame[data-house] > .avatar-face {
+  position: absolute;
+  width: 56%;
+  left: 22%;
+  top: 26%;
+}
+.face-frame[data-house="0"] > .avatar-face {
+  width: 49%;
+  left: 25.5%;
+  top: 28%;
+}
+.regalia {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background-repeat: no-repeat;
+  pointer-events: none;
+}
+[data-house="0"] > .regalia {
+  background-image: url("../../assets/dynasty.webp");
+}
+[data-house="1"] > .regalia {
+  background-image: url("../../assets/celestial.webp");
+}
+[data-house="2"] > .regalia {
+  background-image: url("../../assets/guardians.webp");
+}
+[data-house="3"] > .regalia {
+  background-image: url("../../assets/paradise.webp");
+}
+[data-house="4"] > .regalia {
+  background-image: url("../../assets/imperial.webp");
+}
+[data-house="2"] > .regalia {
+  filter: url(#jewel-opacity);
+}
+.face-frame[data-house="2"] > .avatar-face {
+  top: 22%;
+}
+.face-frame[data-house="4"] > .avatar-face {
+  width: 48%;
+  left: 26%;
+  top: 30%;
+}
+
+.face-frame[data-house="3"] > .avatar-face {
+  top: 22%;
+}

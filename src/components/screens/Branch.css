@@ -1,0 +1,205 @@
+.realm.branch {
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  background:
+    linear-gradient(90deg, transparent 35%, #00221f33 48%, #001d1dc9 62%, #001a17a1),
+    url("../../assets/lounge.webp") 26% center/cover fixed;
+  color: #fff3ce;
+  font:
+    500 clamp(14px, 1.36vw, 22px)/1.35 Arial,
+    sans-serif;
+}
+.branch-page {
+  width: 48%;
+  padding: 1.4em 4vw 2em;
+  display: grid;
+  gap: 1em;
+  justify-items: stretch;
+}
+.branch-page h1 {
+  font: bold 2.65em Georgia;
+  text-align: center;
+  text-shadow:
+    0 3px 0 #723806,
+    0 5px 15px black;
+}
+.branch-page h1:after {
+  content: "";
+  display: block;
+  height: 0.73em;
+  background: url("../../assets/crest.svg") center/contain no-repeat;
+}
+.branch-back {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  justify-self: start;
+  color: #ffe4a0;
+  font-weight: 700;
+  cursor: pointer;
+  padding: 0.3em 0;
+}
+.branch-back svg {
+  border-radius: 100%;
+  width: 2.2em;
+  height: 2.2em;
+  background: var(--brass);
+  color: #392009;
+  padding: 0.4em;
+  box-shadow: 0 2px #965417;
+}
+.branch-page nav {
+  display: grid;
+}
+.branch-choice {
+  display: flex;
+  align-items: center;
+  gap: 1em;
+  text-align: left;
+  color: #ffe7a7;
+  font: bold 1.52em Georgia;
+  padding: 0.55em 0.45em;
+  cursor: pointer;
+  position: relative;
+}
+.branch-choice:after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  width: 100%;
+  left: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, #ffcf76, transparent);
+}
+.branch-choice > span {
+  display: grid;
+  place-items: center;
+  width: 2.4em;
+  flex: none;
+  aspect-ratio: 1;
+}
+.branch-choice > span svg {
+  width: 100%;
+  height: 100%;
+  padding: 0.48em;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at top, #1e836c, #052623 75%) padding-box,
+    var(--brass) border-box;
+  border: 3px solid transparent;
+  box-shadow:
+    inset 0 0 0 2px #825117,
+    0 4px 12px #0009;
+}
+.branch-choice .treasure {
+  width: 100%;
+}
+.branch-choice small {
+  display: block;
+  color: #cae5de;
+  font: normal 0.6em Arial;
+  margin-top: 0.3em;
+}
+.branch-choice > svg {
+  margin-left: auto;
+}
+.branch-choice:is(:hover, :focus-visible) {
+  background: linear-gradient(90deg, transparent, #d9a04738, transparent);
+}
+.branch-page section,
+.branch-page nav,
+.branch-page .ice {
+  min-width: 0;
+}
+.branch-page .ice button,
+.branch-page .ice a,
+.branch-page .ice .ice-row,
+.branch-page .ice-item {
+  background:
+    var(--shelf) padding-box,
+    var(--brass) border-box;
+  border: 1px solid transparent;
+  color: #fff3d7;
+  box-shadow: 0 2px #884008;
+}
+.branch-page .ice .g-tab[aria-selected="true"] {
+  background: var(--brass);
+  color: #361800;
+}
+.branch-page .ice-grid.five {
+  font-size: 0.85em;
+}
+.branch-page .ice-grid button {
+  padding: 0.7em 0.3em;
+}
+.branch-page .ice-grid button:has(i) {
+  aspect-ratio: 2/3;
+  border: 3px double #e5c072;
+  background: radial-gradient(#126457, #001b19);
+}
+.branch-page .ice-grid button i {
+  font-size: 1.6em;
+}
+.branch-page .ice h3 {
+  text-align: center;
+}
+.branch-page .locked-game {
+  display: grid;
+  justify-items: center;
+  text-align: center;
+  gap: 1em;
+}
+.locked-game .treasure {
+  width: 10em;
+}
+.branch-page .ice progress {
+  accent-color: #e5ba5c;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .branch-page {
+    animation: unfold 0.32s ease-out;
+  }
+  .branch-choice:hover > span {
+    transform: scale(1.09);
+  }
+  .branch-choice > span {
+    transition: transform 0.2s;
+  }
+  @keyframes unfold {
+    from {
+      opacity: 0;
+      transform: translateX(22px);
+    }
+  }
+}
+@media (max-aspect-ratio: 6/5) {
+  .realm.branch {
+    justify-content: center;
+    background:
+      linear-gradient(#0018199e, #002729e8),
+      url("../../assets/lounge.webp") center/cover fixed;
+  }
+  .branch-page {
+    width: min(96%, 600px);
+    padding: 1.25em 2vw;
+  }
+}
+@media (max-height: 520px) and (orientation: landscape) {
+  .branch-page {
+    padding: 0.7em 3vw;
+    gap: 0.45em;
+    width: 50%;
+  }
+  .branch-page h1 {
+    font-size: 2em;
+  }
+  .branch-choice {
+    font-size: 1.23em;
+    padding: 0.37em;
+  }
+  .branch-page .ice-grid.five {
+    font-size: 0.78em;
+  }
+}

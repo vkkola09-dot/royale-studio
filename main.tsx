@@ -1,0 +1,15 @@
+import { createRoot } from "react-dom/client";
+import { RouterProvider, createHashHistory } from "@tanstack/react-router";
+import { getRouter } from "./src/router";
+import "@fontsource-variable/inter/index.css";
+import "@fontsource-variable/baloo-2/index.css";
+import "./src/styles.css";
+const router = getRouter();
+router.update({ context: router.options.context!, history: createHashHistory() });
+createRoot(document.getElementById("root")!).render(<RouterProvider router={router} />);
+import "./src/modules/themes/palette.css";
+import "./src/themes.css";
+import "./src/current.css";
+import "./src/components/lobby/court.css";
+import "./src/components/lobby/extras.css";
+import "./src/components/lobby/market.css";

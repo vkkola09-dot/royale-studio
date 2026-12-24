@@ -1,0 +1,67 @@
+/* Store-only sale presentation */
+.market-body .sale {
+  margin: 1em auto;
+  padding: 0.4em 0;
+  background: linear-gradient(90deg, transparent, #6a1016 35%, #6a1016 65%, transparent);
+}
+.market-body .sale h2 {
+  font-size: 2.4em;
+}
+.market-body article {
+  flex: 1;
+  padding: 1.25em 0.4em;
+  gap: 0.6em;
+  min-width: 0;
+}
+.market-body article:last-child {
+  background:
+    radial-gradient(ellipse at top, #842c20, #310d13 75%) padding-box,
+    var(--brass) border-box;
+}
+.market-body article b {
+  font-size: 0.87em;
+  color: #ffe9a3;
+  letter-spacing: 0.11em;
+}
+.market-body article small {
+  color: #bcd9c8;
+}
+.market-body article strong {
+  font: 700 1em Arial;
+}
+.loot {
+  position: relative;
+  width: 100%;
+  height: 8em;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse closest-side, #ffc14366, transparent);
+}
+.loot .treasure {
+  position: absolute;
+  width: 7.6em;
+}
+.loot .treasure:nth-child(2) {
+  width: 4em;
+  transform: translate(-78%, 46%) rotate(-12deg);
+}
+.loot .treasure:nth-child(3) {
+  width: 4.6em;
+  transform: translate(65%, 40%) rotate(10deg);
+}
+.loot .treasure:nth-child(4) {
+  width: 3.7em;
+  transform: translateY(70%);
+}
+.market-body footer {
+  margin: 1em auto;
+  padding: 0.4em 1em;
+  background: #001a18db;
+  border-radius: 2em;
+  width: fit-content;
+}
+.order {
+  width: min(100%, 34em);
+  padding: 2em;
+  margin: 2em auto;
+}

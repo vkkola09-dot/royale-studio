@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 44">
+ <defs>
+  <linearGradient id="brass" x2="0" y2="1">
+   <stop stop-color="#fff5b9"/><stop offset=".23" stop-color="#f3ac42"/><stop offset=".44" stop-color="#fff5ae"/><stop offset=".7" stop-color="#be6b17"/><stop offset=".85" stop-color="#ffdb73"/><stop offset="1" stop-color="#80430d"/>
+  </linearGradient>
+  <radialGradient id="jade" cx=".32" cy=".25" r=".72">
+   <stop stop-color="#edfff2"/><stop offset=".27" stop-color="#49efb7"/><stop offset=".68" stop-color="#008572"/><stop offset="1" stop-color="#00251d"/>
+  </radialGradient>
+  <g id="vine" fill="url(#brass)" stroke="#733810" stroke-width=".55">
+   <path d="M149 36Q118 9 98 23C74 40 70 10 85 13C95 15 89 25 84 20C89 20 87 14 82 17C77 24 87 28 98 19Q117 4 149 36Z"/>
+   <path d="M143 34C116 11 124 4 104 5Q115 16 124 17Q126 24 143 34M137 33Q104 15 94 36Q107 26 124 33Q105 28 105 41Q116 33 137 33M76 22Q61 5 49 18Q65 18 76 22"/>
+   <path d="M0 23L68 21L76 23L68 25Z"/><circle cx="44" cy="23" r="3"/><circle cx="99" cy="12" r="2"/>
+  </g>
+ </defs>
+ <use href="#vine"/><use href="#vine" transform="translate(300) scale(-1 1)"/>
+ <path fill="url(#brass)" stroke="#713d0f" d="M150 1C157 13 180 22 150 42C120 22 143 13 150 1Z"/>
+ <path fill="url(#jade)" stroke="#69340d" stroke-width="1.4" d="M150 8C155 16 169 22 150 35C131 22 145 16 150 8Z"/>
+</svg>

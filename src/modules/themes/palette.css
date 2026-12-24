@@ -1,0 +1,42 @@
+:root {
+  --ink: #081637;
+  --jewel: #30498f;
+  --light: #a2d7ff;
+}
+[data-theme="ocean"] {
+  --ink: #00222e;
+  --jewel: #007d83;
+  --light: #93fff7;
+}
+[data-theme="garden"] {
+  --ink: #310f27;
+  --jewel: #9a345d;
+  --light: #ffd1d5;
+}
+.switch-theme {
+  display: flex;
+  justify-content: center;
+  gap: 0.42em;
+  width: 100%;
+}
+.switch-theme button {
+  display: grid;
+  justify-items: center;
+  flex: 1;
+  cursor: pointer;
+  background: var(--ink);
+  color: #fff3cd;
+  border-radius: 1em;
+  border: 1px solid #ffdc8777;
+  font: bold clamp(12px, 1.2vw, 20px) Georgia;
+  padding: 0.55em 0.2em;
+}
+.switch-theme .edition {
+  width: 3em;
+}
+.switch-theme button[aria-pressed="true"],
+.switch-theme button:hover {
+  border-color: #ffdd80;
+  background: var(--jewel);
+  box-shadow: 0 0 1em #ffd27740;
+}

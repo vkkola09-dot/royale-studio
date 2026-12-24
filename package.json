@@ -1,0 +1,50 @@
+{
+  "name": "royale-studio",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "test": "vitest run",
+    "preview": "vite preview",
+    "check": "tsc --noEmit",
+    "pack:game": "node tools/package.mjs game",
+    "release": "npm run check && npm test && npm run build && node tools/package.mjs",
+    "modules": "node tools/sections.mjs",
+    "kit": "node tools/modules.mjs",
+    "apply:section": "node tools/sections.mjs --apply"
+  },
+  "dependencies": {
+    "@fontsource-variable/baloo-2": "5.3.1",
+    "@fontsource-variable/inter": "5.3.2",
+    "@radix-ui/react-alert-dialog": "1.1.23",
+    "@radix-ui/react-dialog": "1.1.23",
+    "@radix-ui/react-slot": "1.3.3",
+    "@tanstack/react-query": "5.101.4",
+    "@tanstack/react-router": "1.170.42",
+    "class-variance-authority": "0.7.1",
+    "clsx": "2.1.1",
+    "fflate": "0.8.4",
+    "lucide-react": "0.575.0",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "sonner": "2.0.7",
+    "tailwind-merge": "3.6.0",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "4.3.5",
+    "@types/node": "22.20.1",
+    "@types/react": "19.2.17",
+    "@types/react-dom": "19.2.3",
+    "@vitejs/plugin-react": "5.2.0",
+    "jsdom": "20.0.3",
+    "prettier": "3.9.6",
+    "tailwindcss": "4.3.5",
+    "tw-animate-css": "1.4.0",
+    "typescript": "5.9.3",
+    "vite": "8.4.6",
+    "vite-plugin-singlefile": "2.3.4",
+    "vitest": "4.1.12"
+  }
+}
