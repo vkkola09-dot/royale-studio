@@ -16,7 +16,10 @@
     "sync": "node tools/review.mjs sync",
     "share": "node tools/review.mjs share",
     "review": "node tools/review.mjs review",
-    "approve": "node tools/review.mjs approve"
+    "approve": "node tools/review.mjs approve",
+    "module": "node tools/modules.mjs --live",
+    "module:build": "node tools/modules.mjs --build",
+    "module:map": "node tools/modules.mjs --manifest"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "5.3.1",

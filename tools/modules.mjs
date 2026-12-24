@@ -11,7 +11,27 @@ import {
 import { resolve, posix } from "node:path";
 import { zipSync, unzipSync } from "fflate";
 import assert from "node:assert/strict";
-const text = (p) => readFileSync(p, "utf8");
+import { execFileSync } from "node:child_process";
+import { dirname } from "node:path";
+import { unlinkSync } from "node:fs";
+const inputs = new Set();
+const text = (p) => {
+  inputs.add(p);
+  return readFileSync(p, "utf8");
+};
+const sheets = [
+  "avatars.webp",
+  "celestial.webp",
+  "dynasty.webp",
+  "editions.webp",
+  "guardians.webp",
+  "hosts.webp",
+  "imperial.webp",
+  "lounge.webp",
+  "paradise.webp",
+  "treasures.webp",
+];
+
 const sections = readdirSync("src/modules").filter((n) =>
   existsSync("src/modules/" + n + "/index.tsx"),
 );
@@ -33,7 +53,7 @@ const activities = {
   "lucky-draw": ["lucky", "Lucky Draw"],
 };
 const output = resolve("../RoyaleStudio-Previews");
-mkdirSync(output, { recursive: true });
+
 function demo(id) {
   const feature = "@/modules/" + id;
   const common =
@@ -160,7 +180,8 @@ function sheet(n) {
     "</svg>"
   );
 }
-function build(id) {
+function prepare(id) {
+  inputs.clear();
   const route = routes[id] || "index",
     start = route === "index" ? "/" : "/" + route;
   const files = {};
@@ -183,13 +204,15 @@ function build(id) {
     "index.html",
     "tools/export.mjs",
     "src/assets/crest.svg",
-  ])
+  ]) {
+    inputs.add(p);
     put(p, readFileSync(p));
+  }
   put(
     "vite.config.mjs",
     artwork + text("vite.config.mjs").replace("plugins: [", "plugins: [previewArt(), "),
   );
-  for (const name of readdirSync("src/assets").filter((n) => n.endsWith(".webp")))
+  for (const name of sheets)
     put("src/assets/" + name.replace(".webp", ".svg"), sheet(name.slice(0, -5)));
   put(
     "README.md",
@@ -274,6 +297,11 @@ function build(id) {
       .map(([p, b]) => [p, createHash("sha256").update(b).digest("hex")]),
   );
   put("section.json", JSON.stringify({ id, base }, null, 2));
+  return files;
+}
+function build(id) {
+  mkdirSync(output, { recursive: true });
+  const files = prepare(id);
   const zip = zipSync(files, { level: 6, mtime: new Date(2024, 0, 1) });
   const checked = unzipSync(zip);
   for (const [name, data] of Object.entries(files)) assert(data.equals(checked[name]));
@@ -284,7 +312,95 @@ function build(id) {
   }
   console.log(id, zip.length);
 }
-for (const id of process.argv.length > 2 ? process.argv.slice(2) : sections) {
-  assert(sections.includes(id), "Unknown section " + id);
-  build(id);
+function manifest() {
+  const modules = {};
+  for (const id of sections) {
+    prepare(id);
+    const path = "src/modules/" + id + "/";
+    modules[id] = { path, dependencies: [...inputs].filter((f) => !f.startsWith(path)).sort() };
+  }
+  const shared = [
+    "tools/modules.mjs",
+    ...modules.friends.dependencies.filter((f) =>
+      sections.every((id) => modules[id].dependencies.includes(f)),
+    ),
+  ];
+  for (const section of Object.values(modules))
+    section.dependencies = section.dependencies.filter((f) => !shared.includes(f));
+  writeFileSync(
+    "MODULES.json",
+    JSON.stringify({ branch: "review", shared, modules }, null, 2) + "\n",
+  );
 }
+async function preview(id, buildOnly) {
+  const root = resolve(".preview", id);
+  const files = prepare(id);
+  for (const name of sheets) {
+    const file = "src/assets/" + name;
+    if (existsSync(file)) files[file] = readFileSync(file);
+  }
+  function save(p, bytes) {
+    const dest = resolve(root, p);
+    mkdirSync(dirname(dest), { recursive: true });
+    writeFileSync(dest, bytes);
+  }
+  function clearOld(dir) {
+    if (!existsSync(dir)) return;
+    for (const item of readdirSync(dir, { withFileTypes: true })) {
+      const f = dir + "/" + item.name;
+      if (item.isDirectory()) clearOld(f);
+      else if (
+        item.isFile() &&
+        !Object.hasOwn(files, posix.relative(root.replaceAll("\\", "/"), f.replaceAll("\\", "/")))
+      )
+        unlinkSync(f);
+    }
+  }
+  clearOld(resolve(root, "src"));
+  for (const [p, b] of Object.entries(files)) save(p, b);
+  console.log(
+    "Preview",
+    id,
+    "•",
+    sheets.every((n) => existsSync("src/assets/" + n)) ? "Original artwork" : "Lightweight artwork",
+  );
+  if (buildOnly) {
+    execFileSync(process.execPath, [resolve("node_modules/typescript/bin/tsc"), "--noEmit"], {
+      cwd: root,
+      stdio: "inherit",
+    });
+    execFileSync(process.execPath, [resolve("node_modules/vite/bin/vite.js"), "build"], {
+      cwd: root,
+      stdio: "inherit",
+    });
+    console.log(resolve(root, "dist/index.html"));
+    return;
+  }
+  const source = resolve("src/modules", id);
+  const { createServer } = await import("vite");
+  const server = await createServer({ root, server: { host: "127.0.0.1" } });
+  server.watcher.add(source);
+  server.watcher.on("all", (event, file) => {
+    if (!["add", "change", "unlink"].includes(event) || !resolve(file).startsWith(source + sep))
+      return;
+    const path = relative(process.cwd(), file);
+    if (!/\.(tsx?|css|json|svg|webp)$/.test(path)) return;
+    const target = resolve(root, path);
+    if (event === "unlink") {
+      if (existsSync(target)) unlinkSync(target);
+    } else save(path, readFileSync(file));
+  });
+  await server.listen();
+  server.printUrls();
+}
+import { relative, sep } from "node:path";
+const [mode, id] = process.argv.slice(2);
+if (mode === "--manifest") manifest();
+else if (mode === "--live" || mode === "--build") {
+  assert(sections.includes(id), "Provide a checked-out module name");
+  await preview(id, mode === "--build");
+} else
+  for (const name of mode ? process.argv.slice(2) : sections) {
+    assert(sections.includes(name), "Unknown section " + name);
+    build(name);
+  }

@@ -23,3 +23,7 @@ Run npm run sync to bring in changes. Run npm run review to see pending commits 
 Only the owner runs npm run approve -- FULL_REVIEW_ID after reviewing. This checks the exact commit, runs type checks, tests and build, and advances main without squashing individual commits. Continue working on review. Run npm run release separately to refresh local ZIPs. The Git commands require a clone with origin configured.
 
 This is a team convention. Direct Git pushes can bypass the helper. No AI integration is granted access automatically. For editors that only support the default branch, use a module ZIP or configure the editor to use review before editing.
+
+## Git module previews
+
+For a single module follow AGENTS.md instead of the full-clone setup above. The project owner runs integration checks in the full checkout. Give a new AI the review branch link and the module name. An editor that preloads an entire repo must be configured for partial checkout before it starts to save bandwidth.

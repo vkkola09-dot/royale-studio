@@ -1,0 +1,342 @@
+{
+  "branch": "review",
+  "shared": [
+    "tools/modules.mjs",
+    "AGENTS.md",
+    "THIRD_PARTY.txt",
+    "index.html",
+    "main.tsx",
+    "package-lock.json",
+    "package.json",
+    "src/assets/crest.svg",
+    "src/components/lobby/court.css",
+    "src/components/lobby/extras.css",
+    "src/components/lobby/market.css",
+    "src/components/ui/sonner.tsx",
+    "src/current.css",
+    "src/hooks/use-game.tsx",
+    "src/hooks/use-player.tsx",
+    "src/lib/rewards.ts",
+    "src/routeTree.gen.ts",
+    "src/router.tsx",
+    "src/routes/__root.tsx",
+    "src/styles.css",
+    "src/themes.css",
+    "src/themes.tsx",
+    "tools/export.mjs",
+    "tsconfig.json",
+    "vite.config.mjs"
+  ],
+  "modules": {
+    "challenges": {
+      "path": "src/modules/challenges/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/lobby/activities.tsx",
+        "src/components/lobby/contracts.ts",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/Branch.css",
+        "src/components/screens/Branch.tsx",
+        "src/lib/lobby-map.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "daily-bonus": {
+      "path": "src/modules/daily-bonus/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/lobby/activities.tsx",
+        "src/components/lobby/contracts.ts",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/Branch.css",
+        "src/components/screens/Branch.tsx",
+        "src/lib/lobby-map.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "frames": {
+      "path": "src/modules/frames/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/kit.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/utils.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "free-rewards": {
+      "path": "src/modules/free-rewards/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/lobby/activities.tsx",
+        "src/components/lobby/contracts.ts",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/Branch.css",
+        "src/components/screens/Branch.tsx",
+        "src/lib/lobby-map.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "friends": {
+      "path": "src/modules/friends/",
+      "dependencies": [
+        "src/components/screens/Back.tsx",
+        "src/components/screens/ScreenShell.tsx",
+        "src/components/screens/kit.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/seo.ts",
+        "src/lib/utils.ts",
+        "src/modules/frames/PlayerFace.tsx",
+        "src/modules/frames/catalog.ts",
+        "src/modules/frames/frames.css",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css",
+        "src/routes/friends.tsx"
+      ]
+    },
+    "gifts": {
+      "path": "src/modules/gifts/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/kit.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/utils.ts",
+        "src/modules/frames/PlayerFace.tsx",
+        "src/modules/frames/catalog.ts",
+        "src/modules/frames/frames.css",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "invite": {
+      "path": "src/modules/invite/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/lobby/activities.tsx",
+        "src/components/lobby/contracts.ts",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/Branch.css",
+        "src/components/screens/Branch.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/player-data.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "library": {
+      "path": "src/modules/library/",
+      "dependencies": [
+        "src/components/screens/Back.tsx",
+        "src/lib/lobby-map.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "lobby": {
+      "path": "src/modules/lobby/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/lobby/GameModal.tsx",
+        "src/components/lobby/contracts.ts",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/Branch.css",
+        "src/components/screens/Branch.tsx",
+        "src/components/screens/kit.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/utils.ts",
+        "src/modules/frames/PlayerFace.tsx",
+        "src/modules/frames/catalog.ts",
+        "src/modules/frames/frames.css",
+        "src/modules/library/packages.ts",
+        "src/modules/library/shelf.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css",
+        "src/routes/lobby.tsx"
+      ]
+    },
+    "login": {
+      "path": "src/modules/login/",
+      "dependencies": [
+        "src/components/auth/AuthShell.tsx",
+        "src/components/auth/PasswordField.tsx",
+        "src/components/screens/Back.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/lib/utils.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css",
+        "src/routes/login.tsx"
+      ]
+    },
+    "lucky-draw": {
+      "path": "src/modules/lucky-draw/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/lobby/activities.tsx",
+        "src/components/lobby/contracts.ts",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/Branch.css",
+        "src/components/screens/Branch.tsx",
+        "src/lib/lobby-map.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/friends/data.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "profile": {
+      "path": "src/modules/profile/",
+      "dependencies": [
+        "src/components/screens/Back.tsx",
+        "src/components/screens/ScreenShell.tsx",
+        "src/components/screens/kit.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/player-data.ts",
+        "src/lib/seo.ts",
+        "src/lib/utils.ts",
+        "src/modules/frames/PlayerFace.tsx",
+        "src/modules/frames/catalog.ts",
+        "src/modules/frames/frames.css",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css",
+        "src/routes/profile.tsx"
+      ]
+    },
+    "rankings": {
+      "path": "src/modules/rankings/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/lobby/activities.tsx",
+        "src/components/lobby/contracts.ts",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/Branch.css",
+        "src/components/screens/Branch.tsx",
+        "src/components/screens/kit.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/player-data.ts",
+        "src/lib/utils.ts",
+        "src/modules/frames/PlayerFace.tsx",
+        "src/modules/frames/catalog.ts",
+        "src/modules/frames/frames.css",
+        "src/modules/friends/data.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "rooms": {
+      "path": "src/modules/rooms/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/lobby/GameModal.tsx",
+        "src/components/lobby/activities.tsx",
+        "src/components/lobby/contracts.ts",
+        "src/components/screens/Back.tsx",
+        "src/components/screens/kit.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/utils.ts",
+        "src/modules/frames/PlayerFace.tsx",
+        "src/modules/frames/catalog.ts",
+        "src/modules/frames/frames.css",
+        "src/modules/gifts/Magic.tsx",
+        "src/modules/gifts/catalog.ts",
+        "src/modules/gifts/impact.ts",
+        "src/modules/gifts/magic.css",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "settings": {
+      "path": "src/modules/settings/",
+      "dependencies": [
+        "src/components/screens/Back.tsx",
+        "src/components/screens/Branch.css",
+        "src/components/screens/Branch.tsx",
+        "src/components/screens/kit.tsx",
+        "src/components/ui/alert-dialog.tsx",
+        "src/components/ui/button.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/lib/lobby-map.ts",
+        "src/lib/player-data.ts",
+        "src/lib/seo.ts",
+        "src/lib/utils.ts",
+        "src/modules/frames/PlayerFace.tsx",
+        "src/modules/frames/catalog.ts",
+        "src/modules/frames/frames.css",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css",
+        "src/routes/settings.tsx"
+      ]
+    },
+    "signup": {
+      "path": "src/modules/signup/",
+      "dependencies": [
+        "src/components/auth/AuthShell.tsx",
+        "src/components/auth/PasswordField.tsx",
+        "src/components/screens/Back.tsx",
+        "src/lib/utils.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css",
+        "src/routes/signup.tsx"
+      ]
+    },
+    "store": {
+      "path": "src/modules/store/",
+      "dependencies": [
+        "src/components/lobby/Court.tsx",
+        "src/components/screens/Back.tsx",
+        "src/lib/lobby-map.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css"
+      ]
+    },
+    "themes": {
+      "path": "src/modules/themes/",
+      "dependencies": [
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts"
+      ]
+    },
+    "welcome": {
+      "path": "src/modules/welcome/",
+      "dependencies": [
+        "src/components/auth/AuthShell.tsx",
+        "src/components/ui/dialog.tsx",
+        "src/lib/utils.ts",
+        "src/modules/frames/catalog.ts",
+        "src/modules/settings/options.ts",
+        "src/modules/themes/index.tsx",
+        "src/modules/themes/palette.css",
+        "src/routes/index.tsx"
+      ]
+    }
+  }
+}

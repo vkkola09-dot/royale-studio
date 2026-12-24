@@ -20,3 +20,9 @@ Run npm run modules or npm run kit without a name to regenerate all 19. Keep old
 - Rewards — daily-bonus, challenges, invite, free-rewards, lucky-draw, rankings
 
 Each entry lives under src/modules/<name>/index.tsx. The master owns route wiring, shared hooks, persistence, common UI and art. A module is an edit boundary. Changes ship through the master build. Game expansion ZIPs use a different installer.
+
+## Live preview from Git
+
+Follow AGENTS.md to start a sparse checkout. In a full checkout run npm run module -- friends directly after npm ci. The server prints the local URL and mirrors saved edits from src/modules/friends into an ignored preview. Other screens use preview boundaries. Run npm run module:build -- friends for a type-checked offline HTML file at .preview/friends/dist/index.html. Open it in a browser or share that file for remote review. A full checkout uses original artwork automatically.
+
+MODULES.json lists shared files once and adds the specific supporting imports for each module. Run npm run module:map in a full checkout when imports change. Check its diff before committing. Generated kits and Git previews share the same shell. For a new screen, register its preview in tools/modules.mjs and add its local AGENTS.md before refreshing the map.
