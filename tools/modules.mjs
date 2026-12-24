@@ -210,7 +210,9 @@ function prepare(id) {
   }
   put(
     "vite.config.mjs",
-    artwork + text("vite.config.mjs").replace("plugins: [", "plugins: [previewArt(), "),
+    (
+      artwork + text("vite.config.mjs").replace("plugins: [", "plugins: [previewArt(), ")
+    ).replaceAll("resolve(", "resolve(import.meta.dirname, "),
   );
   for (const name of sheets)
     put("src/assets/" + name.replace(".webp", ".svg"), sheet(name.slice(0, -5)));
@@ -378,7 +380,10 @@ async function preview(id, buildOnly) {
   }
   const source = resolve("src/modules", id);
   const { createServer } = await import("vite");
-  const server = await createServer({ root, server: { host: "127.0.0.1" } });
+  const server = await createServer({
+    root,
+    server: { host: "127.0.0.1", fs: { allow: [root, resolve("node_modules")] } },
+  });
   server.watcher.add(source);
   server.watcher.on("all", (event, file) => {
     if (!["add", "change", "unlink"].includes(event) || !resolve(file).startsWith(source + sep))
