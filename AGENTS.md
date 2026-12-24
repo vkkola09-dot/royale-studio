@@ -8,3 +8,7 @@ Keep this editable app independent of any development or hosting platform. Apply
 - No telemetry, tracking or new external services without approval. Prefer self-hostable services and replaceable adapters using standard APIs. Never embed credentials. Keep secrets server-side. Document future configuration in .env.example using placeholders only.
 - Verify npm ci, npm run dev, npm run check, npm test and npm run build. Confirm dist/index.html opens offline. Audit source, dependencies, lockfile and production output for platform integrations and external requests.
 - Deliver complete editable source. Report new dependencies, services, test results and anything unverified. Explain any conflict before changing the architecture.
+
+## Shared repository
+
+Read WORKFLOW.md before editing in Git. Work on review only. Sync first and keep changes scoped. Use a separate descriptive commit per requested task. Do not create extra branches, force push or promote to main. Only share changes when authorized. Keep generated artifacts and secrets out of Git.

@@ -12,7 +12,11 @@
     "release": "npm run check && npm test && npm run build && node tools/package.mjs",
     "modules": "node tools/sections.mjs",
     "kit": "node tools/modules.mjs",
-    "apply:section": "node tools/sections.mjs --apply"
+    "apply:section": "node tools/sections.mjs --apply",
+    "sync": "node tools/review.mjs sync",
+    "share": "node tools/review.mjs share",
+    "review": "node tools/review.mjs review",
+    "approve": "node tools/review.mjs approve"
   },
   "dependencies": {
     "@fontsource-variable/baloo-2": "5.3.1",

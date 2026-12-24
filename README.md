@@ -1,3 +1,4 @@
+[Git workflow](WORKFLOW.md)  
 See [MODULES.md](MODULES.md) for single-section AI edits and previews.
 
 # Royale Studio
@@ -37,4 +38,5 @@ The source package excludes dependencies, build output, workspace logs and previ
 ## Integration limits
 
 Guest and email access, player accounts, purchases, ads, gifts and rooms are UI demonstrations. Use sample details only. No live authentication, transactions, multiplayer or gameplay engine. Integrate future services through src/hooks and src/lib/player-data.ts. Keep secrets and authoritative balances on the server.
+
 

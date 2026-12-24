@@ -87,6 +87,10 @@ if (process.argv[2] === "game") {
     "tools/sections.mjs",
     "tools/export.mjs",
     "MODULES.md",
+    "WORKFLOW.md",
+    "tools/review.mjs",
+    ".gitignore",
+    ".gitattributes",
     ...walk("src").filter((x) => /\.(?:ts|tsx|css|png|svg|webp|jpg|jpeg|woff2|json)$/i.test(x)),
   ];
   const full = [...source, "dist/index.html"];

@@ -1,0 +1,6 @@
+# Preserve exact module bytes across operating systems for section.json checksums.
+* -text
+*.webp binary
+*.png binary
+*.woff2 binary
+
